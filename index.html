@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>天机阁 · 命理占卜</title>
+  <meta name="description" content="天机阁：纯本地运行的八字排盘、姻缘合婚、每日运势与抽签求卦工具。所有推算均在浏览器内完成，不上传任何数据。" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141211'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23c8a25a' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23a8332a'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 背景装饰：云纹 / 星图（纯 CSS 绘制，不加载任何外部资源） -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-clouds"></div>
+    <div class="bg-stars"></div>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-seal" aria-hidden="true">命</span>
+      <span class="brand-text">
+        <strong>天机阁</strong>
+        <small>命理占卜 · 本地推演</small>
+      </span>
+    </div>
+    <nav class="site-nav" aria-label="主导航">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#home" data-view-link="home"><span class="nav-mark" aria-hidden="true">门</span>首页</a></li>
+        <li><a class="nav-link" href="#bazi" data-view-link="bazi"><span class="nav-mark" aria-hidden="true">乾</span>八字排盘</a></li>
+        <li><a class="nav-link" href="#match" data-view-link="match"><span class="nav-mark" aria-hidden="true">缘</span>姻缘合婚</a></li>
+        <li><a class="nav-link" href="#fortune" data-view-link="fortune"><span class="nav-mark" aria-hidden="true">运</span>今日运势</a></li>
+        <li><a class="nav-link" href="#divination" data-view-link="divination"><span class="nav-mark" aria-hidden="true">签</span>抽签求卦</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="site-main" tabindex="-1">
+    <p id="global-message" class="global-message" role="status" aria-live="polite" hidden></p>
+
+    <!-- ========== 视图一：首页 ========== -->
+    <section id="view-home" class="view is-active" data-view="home" aria-labelledby="title-home">
+      <header class="hero">
+        <p class="hero-eyebrow">观天之道 · 执天之行</p>
+        <h1 id="title-home" class="hero-title">天机阁</h1>
+        <p class="hero-sub">测时运 · 问姻缘 · 卜今日 · 求一签</p>
+        <p class="hero-desc">
+          以公历生辰推演四柱八字，参以生肖、五行与星象，为你呈上此刻的天时。
+          所有推算皆为趣味娱乐，不构成任何人生决策依据。
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" data-nav="bazi">开始排盘</button>
+          <button class="btn btn-ghost" type="button" data-nav="divination">求一支签</button>
+        </div>
+      </header>
+
+      <div class="entry-grid">
+        <article class="card entry-card fade-in" tabindex="0">
+          <h2 class="card-title"><span class="card-icon" aria-hidden="true">乾</span>八字排盘</h2>
+          <p class="card-text">输入出生年月日时，排出年、月、日、时四柱，看清五行盈缺与日主性情。</p>
+          <p class="card-meta">四柱 · 五行 · 日主</p>
+          <button class="btn btn-outline btn-block" type="button" data-nav="bazi">进入排盘</button>
+        </article>
+
+        <article class="card entry-card fade-in" tabindex="0">
+          <h2 class="card-title"><span class="card-icon" aria-hidden="true">缘</span>姻缘合婚</h2>
+          <p class="card-text">两人同参，以生肖配对、五行互补与星座相性三方面综合推演相处之道。</p>
+          <p class="card-meta">双人 · 配对 · 契合度</p>
+          <button class="btn btn-outline btn-block" type="button" data-nav="match">查看姻缘</button>
+        </article>
+
+        <article class="card entry-card fade-in" tabindex="0">
+          <h2 class="card-title"><span class="card-icon" aria-hidden="true">运</span>今日运势</h2>
+          <p class="card-text">按当日历法推演今日综合分数、幸运色与方位，并给出爱情、事业、健康各自提示。</p>
+          <p class="card-meta">综合分 · 幸运色 · 方位</p>
+          <button class="btn btn-outline btn-block" type="button" data-nav="fortune">看看今日</button>
+        </article>
+
+        <article class="card entry-card fade-in" tabindex="0">
+          <h2 class="card-title"><span class="card-icon" aria-hidden="true">签</span>抽签求卦</h2>
+          <p class="card-text">心中默念所问之事，摇签或起卦，得一卦一签，附宜忌以自省。</p>
+          <p class="card-meta">上上 · 中平 · 宜忌</p>
+          <button class="btn btn-outline btn-block" type="button" data-nav="divination">前往求签</button>
+        </article>
+      </div>
+
+      <p class="disclaimer">本工具为传统文化趣味应用，结果由确定性算法生成，仅供娱乐与自省。</p>
+    </section>
+
+    <!-- ========== 视图二：八字排盘 ========== -->
+    <section id="view-bazi" class="view" data-view="bazi" aria-labelledby="title-bazi" hidden>
+      <header class="view-head">
+        <h2 id="title-bazi" class="view-title">八字排盘</h2>
+        <p class="view-sub">公历生辰换算四柱干支，立春分年、节气分月、五鼠遁时。</p>
+      </header>
+
+      <form id="form-bazi" class="card form-card" novalidate aria-describedby="hint-bazi">
+        <div class="field-grid">
+          <div class="field">
+            <label for="bazi-name">姓名 / 昵称 <span class="req" aria-hidden="true">*</span></label>
+            <input id="bazi-name" name="name" type="text" maxlength="16" autocomplete="nickname"
+                   placeholder="例如：林清和" required aria-describedby="err-bazi-name" />
+            <p class="field-error" id="err-bazi-name" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="bazi-gender">性别</label>
+            <select id="bazi-gender" name="gender">
+              <option value="male">男</option>
+              <option value="female">女</option>
+              <option value="other">不便透露</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="bazi-year">出生年</label>
+            <input id="bazi-year" name="year" type="number" inputmode="numeric" min="1900" max="2100" step="1"
+                   placeholder="1995" aria-describedby="err-bazi-date" />
+          </div>
+
+          <div class="field">
+            <label for="bazi-month">出生月</label>
+            <select id="bazi-month" name="month"></select>
+          </div>
+
+          <div class="field">
+            <label for="bazi-day">出生日</label>
+            <select id="bazi-day" name="day"></select>
+          </div>
+
+          <div class="field">
+            <label for="bazi-hour">出生时辰</label>
+            <select id="bazi-hour" name="hour"></select>
+          </div>
+        </div>
+
+        <p class="field-error field-error-block" id="err-bazi-date" role="alert"></p>
+        <p class="form-hint" id="hint-bazi">
+          公历（阳历）日期。年份范围 1900—2100；时辰不确定时可先选「未知」。
+        </p>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">起卦排盘</button>
+          <button class="btn btn-ghost" type="reset">清空</button>
+        </div>
+      </form>
+
+      <div id="bazi-result" class="result-panel" aria-live="polite"></div>
+    </section>
+
+    <!-- ========== 视图三：姻缘合婚 ========== -->
+    <section id="view-match" class="view" data-view="match" aria-labelledby="title-match" hidden>
+      <header class="view-head">
+        <h2 id="title-match" class="view-title">姻缘合婚</h2>
+        <p class="view-sub">双人同参：生肖配对、五行互补、星座相性，三者合为一缘。</p>
+      </header>
+
+      <form id="form-match" class="match-form" novalidate aria-describedby="hint-match">
+        <fieldset class="card form-card person-card">
+          <legend class="legend">甲方（你）</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="match-a-name">姓名 / 昵称 <span class="req" aria-hidden="true">*</span></label>
+              <input id="match-a-name" name="aName" type="text" maxlength="16" placeholder="例如：沈雁" required aria-describedby="err-match" />
+            </div>
+            <div class="field">
+              <label for="match-a-gender">性别</label>
+              <select id="match-a-gender" name="aGender">
+                <option value="male">男</option>
+                <option value="female">女</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="match-a-year">出生年</label>
+              <input id="match-a-year" name="aYear" type="number" inputmode="numeric" min="1900" max="2100" step="1" placeholder="1996" />
+            </div>
+            <div class="field">
+              <label for="match-a-month">出生月</label>
+              <select id="match-a-month" name="aMonth"></select>
+            </div>
+            <div class="field">
+              <label for="match-a-day">出生日</label>
+              <select id="match-a-day" name="aDay"></select>
+            </div>
+            <div class="field">
+              <label for="match-a-hour">出生时辰</label>
+              <select id="match-a-hour" name="aHour"></select>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="match-bridge" aria-hidden="true">
+          <span class="bridge-knot">合</span>
+        </div>
+
+        <fieldset class="card form-card person-card">
+          <legend class="legend">乙方（对方）</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="match-b-name">姓名 / 昵称 <span class="req" aria-hidden="true">*</span></label>
+              <input id="match-b-name" name="bName" type="text" maxlength="16" placeholder="例如：顾南枝" required aria-describedby="err-match" />
+            </div>
+            <div class="field">
+              <label for="match-b-gender">性别</label>
+              <select id="match-b-gender" name="bGender">
+                <option value="male">男</option>
+                <option value="female">女</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="match-b-year">出生年</label>
+              <input id="match-b-year" name="bYear" type="number" inputmode="numeric" min="1900" max="2100" step="1" placeholder="1994" />
+            </div>
+            <div class="field">
+              <label for="match-b-month">出生月</label>
+              <select id="match-b-month" name="bMonth"></select>
+            </div>
+            <div class="field">
+              <label for="match-b-day">出生日</label>
+              <select id="match-b-day" name="bDay"></select>
+            </div>
+            <div class="field">
+              <label for="match-b-hour">出生时辰</label>
+              <select id="match-b-hour" name="bHour"></select>
+            </div>
+          </div>
+        </fieldset>
+
+        <p class="field-error field-error-block" id="err-match" role="alert"></p>
+        <p class="form-hint" id="hint-match">两位的出生日期均须为有效公历日期，且不晚于今日。</p>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">合婚推演</button>
+          <button class="btn btn-ghost" type="reset">清空</button>
+        </div>
+      </form>
+
+      <div id="match-result" class="result-panel" aria-live="polite"></div>
+    </section>
+
+    <!-- ========== 视图四：今日运势 ========== -->
+    <section id="view-fortune" class="view" data-view="fortune" aria-labelledby="title-fortune" hidden>
+      <header class="view-head">
+        <h2 id="title-fortune" class="view-title">今日运势</h2>
+        <p class="view-sub">以姓名与生辰之象，推今日之运。同一日同一人，结果恒定。</p>
+      </header>
+
+      <form id="form-fortune" class="card form-card" novalidate aria-describedby="hint-fortune">
+        <div class="field-grid">
+          <div class="field">
+            <label for="fortune-name">姓名 / 昵称 <span class="req" aria-hidden="true">*</span></label>
+            <input id="fortune-name" name="name" type="text" maxlength="16" placeholder="例如：江晚" required aria-describedby="err-fortune" />
+          </div>
+          <div class="field">
+            <label for="fortune-year">出生年（推算生肖）</label>
+            <input id="fortune-year" name="year" type="number" inputmode="numeric" min="1900" max="2100" step="1" placeholder="1998" />
+          </div>
+          <div class="field">
+            <label for="fortune-month">出生月</label>
+            <select id="fortune-month" name="month"></select>
+          </div>
+          <div class="field">
+            <label for="fortune-day">出生日</label>
+            <select id="fortune-day" name="day"></select>
+          </div>
+        </div>
+
+        <p class="field-error field-error-block" id="err-fortune" role="alert"></p>
+        <p class="form-hint" id="hint-fortune">出生日期用于取生肖与星座，均按公历计算。</p>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">看今日运势</button>
+          <button class="btn btn-ghost" type="reset">清空</button>
+        </div>
+      </form>
+
+      <div id="fortune-result" class="result-panel" aria-live="polite"></div>
+    </section>
+
+    <!-- ========== 视图五：抽签求卦 ========== -->
+    <section id="view-divination" class="view" data-view="divination" aria-labelledby="title-divination" hidden>
+      <header class="view-head">
+        <h2 id="title-divination" class="view-title">抽签求卦</h2>
+        <p class="view-sub">心诚则灵。默念所问之事，再摇签筒或起一卦。</p>
+      </header>
+
+      <form id="form-divination" class="card form-card" novalidate aria-describedby="hint-divination">
+        <div class="field-grid">
+          <div class="field">
+            <label for="divination-name">求签人 <span class="req" aria-hidden="true">*</span></label>
+            <input id="divination-name" name="name" type="text" maxlength="16" placeholder="例如：苏念" required aria-describedby="err-divination" />
+          </div>
+          <div class="field">
+            <label for="divination-mode">占卜方式</label>
+            <select id="divination-mode" name="mode">
+              <option value="qian">摇签（签文）</option>
+              <option value="gua">起卦（八卦）</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="field-error field-error-block" id="err-divination" role="alert"></p>
+        <p class="form-hint" id="hint-divination">同一日同一人，所得签卦相同——这是历法的意义，而非随机游戏。</p>
+
+        <div class="form-actions">
+          <button class="btn btn-primary btn-draw" id="btn-draw" type="submit">
+            <span class="btn-draw-label">摇签求卦</span>
+          </button>
+          <button class="btn btn-ghost" type="reset">清空</button>
+        </div>
+      </form>
+
+      <div id="divination-stage" class="divination-stage" aria-hidden="true">
+        <div class="tube" data-shaking="false">
+          <span class="stick" style="--i: 0"><i>上</i></span>
+          <span class="stick" style="--i: 1"><i>中</i></span>
+          <span class="stick" style="--i: 2"><i>下</i></span>
+          <span class="stick" style="--i: 3"><i>吉</i></span>
+          <span class="stick" style="--i: 4"><i>凶</i></span>
+          <span class="tube-body"></span>
+        </div>
+        <p class="stage-caption" id="stage-caption">签筒静候</p>
+      </div>
+
+      <div id="divination-result" class="result-panel" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-line">天机阁 · 单页静态站点，无构建、无依赖、不联网</p>
+    <p class="footer-line footer-muted">所有数据仅存于你的浏览器 localStorage，不会上传。内容仅供娱乐参考。</p>
+    <p class="footer-line footer-muted" id="module-status" aria-live="polite"></p>
+  </footer>
+
+  <noscript>
+    <div class="noscript-bar">本页需要启用 JavaScript 才能进行排盘与占卜推演。</div>
+  </noscript>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
